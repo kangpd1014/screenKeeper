@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>초등생 태블릿 진흥협회</title>
+<meta name="description" content="아이와 약속한 태블릿 시간을 함께 지키는 가족용 안드로이드 앱">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="초등생 태블릿 진흥협회">
+<meta property="og:description" content="아이와 약속한 태블릿 시간을 함께 지키는 가족용 앱이에요">
+<meta property="og:image" content="https://kangpd1014.github.io/screenKeeper/img/share.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1d3557;--teal:#22577a;--sun:#ffcb47;--pale:#ffe8ae;--coral:#f28482;--cream:#fff8e7;--soft:#4c6075}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--navy);font:17px/1.65 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR","Malgun Gothic",sans-serif;font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.1}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:25px}
+p{margin:0;max-width:34em}a{color:var(--teal)}
+img,svg{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.band{padding:clamp(48px,7vw,84px) max(5vw,20px)}.in{max-width:1080px;margin:auto}
+
+/* 첫 화면 */
+header{background:var(--sun);overflow:hidden}header.band{padding-block:0}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:center}
+.words{padding:clamp(40px,6vw,72px) 0}
+.words p{font-size:20px;margin:18px 0 28px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;border-radius:26px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none}
+.btn.line{background:#fff;color:var(--teal)}
+.btn:hover{background:var(--navy);color:#fff}
+.pals{align-self:end;width:100%;overflow:visible}
+
+/* 두 앱 */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.who{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:center;background:#fff;border-radius:28px;padding:22px 24px}
+.who p{margin-top:4px;color:var(--soft)}
+
+/* 기능: 위에 두 개, 아래에 세 개 */
+.feats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 20px;margin-top:28px}
+.feats article{grid-column:span 2}.feats article:nth-child(-n+2){grid-column:span 3}
+.feats h3{margin-top:18px}.feats p{margin-top:6px}
+.shot{border-radius:32px;padding:30px 20px 0;display:flex;justify-content:center;overflow:hidden;height:400px}
+.a{background:var(--pale)}.b{background:#cfe3f0}.c{background:#fad4d3}.d{background:#d5eddc}
+.dev{align-self:flex-start;border:9px solid var(--navy);border-radius:32px;background:var(--navy);overflow:hidden}
+.dev img{border-radius:22px;width:100%}
+.phone{width:min(236px,90%)}.tab{width:min(360px,100%);border-width:13px;border-radius:30px}.tab img{border-radius:17px}
+
+/* 이런 것도 */
+.more{background:var(--teal);color:#fff}
+.more ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 36px}
+.more b{display:block;font:400 22px/1.3 Jua,"Noto Sans KR",sans-serif;color:var(--sun);margin-bottom:4px}
+
+/* 시작하기 */
+ol{list-style:none;counter-reset:n;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ol li{counter-increment:n;background:#fff;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+ol li::before{content:counter(n);width:44px;height:44px;border-radius:50%;background:var(--coral);color:var(--navy);font:400 24px/44px Jua,sans-serif;text-align:center}
+ol .btn{margin-top:auto;min-height:46px;padding:6px 20px}ol p a:not(.btn){font-weight:700}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.know{margin-top:36px;padding:22px 26px;border-radius:28px;background:var(--pale)}
+.know ul{margin:8px 0 0;padding-left:1.2em}
+footer{background:var(--navy);color:#fff;padding:28px max(5vw,20px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer a{color:var(--sun);padding:8px 0}
+
+@media(max-width:760px){
+header .in,.two,.feats,ol{grid-template-columns:minmax(0,1fr)}.more ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
+.words{padding-bottom:0}.pals{max-width:440px;margin:auto}
+.feats article,.feats article:nth-child(-n+2){grid-column:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+.bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.bob.late{animation-delay:-1.3s}
+@keyframes bob{50%{transform:rotate(3deg) translateY(-6px)}}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="body">
+<circle cx="-56" cy="-72" r="24" fill="#f28482"/><circle cx="56" cy="-72" r="24" fill="#f28482"/>
+<path d="M-45 70-58 88M45 70 58 88" stroke="#1d3557" stroke-width="10" stroke-linecap="round"/>
+<circle r="82" fill="#ffcb47"/><circle r="82" fill="none" stroke="#e8ac1c" stroke-width="3"/><circle r="66" fill="#fff"/>
+<path d="M-13 19a13 11 0 0 0 26 0" fill="none" stroke="#1d3557" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="eyes"><circle cx="-25" cy="-8" r="9" fill="#1d3557"/><circle cx="25" cy="-8" r="9" fill="#1d3557"/></g>
+<g id="kid"><use href="#body"/><use href="#eyes"/><circle cx="-42" cy="14" r="10" fill="#f28482" opacity=".45"/><circle cx="42" cy="14" r="10" fill="#f28482" opacity=".45"/></g>
+<g id="staff"><use href="#body"/><use href="#eyes"/><circle cx="-42" cy="20" r="10" fill="#f28482" opacity=".45"/><circle cx="42" cy="20" r="10" fill="#f28482" opacity=".45"/>
+<g fill="none" stroke="#1d3557" stroke-width="5"><circle cx="-25" cy="-8" r="20"/><circle cx="25" cy="-8" r="20"/><path d="M-5-8H5"/></g>
+<path d="M0 70-30 55V85ZM0 70 30 55V85Z" fill="#f28482"/><circle cy="70" r="7" fill="#1d3557"/></g>
+</defs></svg>
+
+<header class="band"><div class="in">
+<div class="words">
+<h1>초등생 태블릿 진흥협회</h1>
+<p>아이와 약속한 태블릿 시간을 함께 지키는 가족용 앱이에요. 태블릿은 시간을 세고, 부모 폰은 더 주거나 쉬게 해요.</p>
+<div class="go"><a class="btn" href="#start">시작하기</a><a class="btn line" href="#see">어떤 앱인지 보기</a></div>
+</div>
+<svg class="pals" viewBox="0 0 520 400" role="img" aria-label="자명종 친구 둘. 왼쪽은 태블릿의 자명종, 오른쪽은 안경과 나비넥타이를 한 사무국 자명종">
+<circle cx="270" cy="250" r="230" fill="#ffd977"/>
+<path d="M-2000 352h4520v60H-2000z" fill="#f2b52c"/>
+<ellipse cx="170" cy="356" rx="96" ry="12" fill="#c98f14" opacity=".45"/><ellipse cx="385" cy="356" rx="80" ry="10" fill="#c98f14" opacity=".45"/>
+<g transform="translate(170 236) scale(1.32)"><g class="bob"><use href="#kid"/></g></g>
+<g transform="translate(385 258) scale(1.08)"><g class="bob late"><use href="#staff"/></g></g>
+<g transform="translate(248 34)"><path d="M20 0h176a20 20 0 0 1 20 20v28a20 20 0 0 1-20 20H70L46 88l2-20H20A20 20 0 0 1 0 48V20A20 20 0 0 1 20 0z" fill="#fff"/><text x="108" y="43" text-anchor="middle" font-family="Jua,sans-serif" font-size="24" fill="#1d3557">오늘은 90분이야!</text></g>
+</svg>
+</div></header>
+
+<main>
+<section class="band" id="see"><div class="in">
+<h2>앱 두 개가 짝꿍이에요</h2>
+<div class="two">
+<div class="who"><svg viewBox="-92 -100 184 200" aria-hidden="true"><use href="#kid"/></svg><div><h3>태블릿 진흥협회</h3><p>아이 태블릿에 설치해요. 남은 시간을 보여 주고, 약속한 시간이 되면 태블릿을 쉬게 해요.</p></div></div>
+<div class="who"><svg viewBox="-92 -100 184 200" aria-hidden="true"><use href="#staff"/></svg><div><h3>진흥협회 사무국</h3><p>부모 폰에 설치해요. 얼마나 썼는지 보고, 멀리서도 시간을 더 주거나 잠글 수 있어요.</p></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>이런 일을 해요</h2>
+<div class="feats">
+<article><div class="shot a"><div class="dev tab"><img src="img/kid-home.png" width="840" height="1134" alt="태블릿 첫 화면. 오늘 남은 시간 1시간 13분과 오늘 쓴 앱이 보인다"></div></div><h3>남은 시간이 한눈에 보여요</h3><p>고리가 줄어드는 만큼 시간이 가요. 오늘 무엇을 얼마나 했는지 아이도 스스로 볼 수 있어요.</p></article>
+<article><div class="shot b"><div class="dev tab"><img src="img/kid-locked.png" width="840" height="994" alt="잠금 화면. 눈을 감은 자명종과 오늘의 태블릿 시간을 다 채웠어요라는 글"></div></div><h3>시간이 되면 태블릿도 쉬어요</h3><p>약속한 시간을 다 쓰거나 잘 시간이 되면 자명종이 눈을 감아요. 그동안에도 쪽지는 쓸 수 있어요.</p></article>
+<article><div class="shot c"><div class="dev phone"><img src="img/parent-home.png" width="600" height="1095" loading="lazy" alt="부모앱 첫 화면. 민준의 남은 시간과 지금 잠금 단추"></div></div><h3>부모 폰에서 바로 챙겨요</h3><p>지금 쓰는 앱을 보고, 단추 하나로 잠그거나 30분을 더 줘요. 아이가 여럿이어도 괜찮아요.</p></article>
+<article><div class="shot d"><div class="dev tab"><img src="img/kid-ask.png" width="840" height="1050" loading="lazy" alt="시간 늘려주세요 화면. 밥 맛있게 먹었어요, 깨끗이 씻었어요, 착한 일 했어요 가운데 하나를 고른다"></div></div><h3>"시간 늘려주세요!"</h3><p>밥 잘 먹기, 씻기, 착한 일을 했을 때 사진과 함께 부탁해요. 부모가 누르면 30분이 늘어나요.</p></article>
+<article><div class="shot a"><div class="dev phone"><img src="img/note.png" width="600" height="1022" loading="lazy" alt="쪽지 쓰는 화면. 김치볶음밥이 먹고 싶다는 민준의 쪽지에 답장을 쓰고 있다"></div></div><h3>쪽지로 마음도 나눠요</h3><p>이모티콘과 사진을 붙여 주고받아요. 새 쪽지가 오면 태블릿에 바로 펼쳐져요.</p></article>
+</div>
+</div></section>
+
+<section class="band more"><div class="in">
+<h2>이런 것도 챙겨요</h2>
+<ul>
+<li><b>요일마다 다른 시간</b>평일과 주말의 약속을 다르게 정해요.</li>
+<li><b>자는 시간</b>밤부터 아침까지는 태블릿도 함께 자요.</li>
+<li><b>전화는 언제나</b>태블릿이 쉬는 중에도 전화 앱은 막지 않아요.</li>
+<li><b>늘 열어 둘 앱</b>사전이나 학습 앱은 시간이 다 되어도 쓸 수 있어요.</li>
+<li><b>인터넷이 없어도</b>태블릿 혼자서도 약속을 지켜요.</li>
+<li><b>우리 가족만 봐요</b>기록과 쪽지는 가족이 직접 만든 공간에만 저장돼요.</li>
+</ul>
+</div></section>
+
+<section class="band" id="start"><div class="in">
+<h2>세 걸음이면 시작해요</h2>
+<ol>
+<li><h3>앱 설치하기</h3><p>아이 기기와 부모 폰에 알맞은 앱을 하나씩 받아요. 막히면 <a href="firebase-guide.html#install">설치 도움말</a>을 보세요.</p>
+<div class="files"><a class="btn" href="https://github.com/kangpd1014/screenKeeper/releases/latest/download/tablet-time-kid.apk">태블릿 앱</a><a class="btn" href="https://github.com/kangpd1014/screenKeeper/releases/latest/download/screenkeeper-parent.apk">부모 폰 앱</a></div></li>
+<li><h3>우리 가족 공간 만들기</h3><p>구글 Firebase에서 무료로 만들어요. 카드 등록은 없고, 처음이면 20~30분쯤 걸려요. PC에서 하면 편해요.</p><a class="btn" href="firebase-guide.html">그림 안내서 보기</a></li>
+<li><h3>QR로 연결하기</h3><p>부모 폰에 나온 QR을 태블릿으로 읽으면 끝이에요. 이제 약속한 시간만큼 신나게!</p><a class="btn" href="firebase-guide.html#s6">연결 방법 보기</a></li>
+</ol>
+<div class="know"><h3>미리 알아 두세요</h3><ul>
+<li>안드로이드 8 이상인 폰과 태블릿에서 써요. 아이폰과 아이패드에는 설치할 수 없어요.</li>
+<li>플레이 스토어에 없는 앱이라, 처음 설치할 때 허용할지 묻는 창이 나와요.</li>
+<li>화면 그림의 이름과 기록은 예시예요.</li></ul></div>
+</div></section>
+</main>
+
+<footer><div class="in"><span>초등생 태블릿 진흥협회</span><a href="firebase-guide.html">그림 안내서</a><a href="firebase-guide.pdf">인쇄용 PDF</a><a href="https://github.com/kangpd1014/screenKeeper/releases/latest">새 버전 소식</a></div></footer>
+</body>
+</html>
